@@ -1,0 +1,16 @@
+{
+ "name": "Ricettario di Rosa e Tony",
+ "short_name": "Ricettari",
+ "description": "La pasticceria di Rosa e le ricette di Tony verso MasterChef",
+ "lang": "it",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F4EFEA",
+ "theme_color": "#F4EFEA",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
