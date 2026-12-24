@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le feste in cucina</title>
+<meta name="description" content="Menu e ricette per Natale, Capodanno ed Epifania">
+<meta name="theme-color" content="#FBF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Feste">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>html{-webkit-text-size-adjust:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-tap-highlight-color:transparent}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap">
+<style>
+/* Layout: ricettario delle feste — griglia di schede illustrate; la ricetta è una colonna stretta con mise en place a spunta e timer agganciati in basso */
+:root{
+  --paper:#FBF7F0; --card:#FFFFFF; --ink:#1E2A24; --muted:#5E6B63; --line:#E3DCCF;
+  --rose:#B3261E; --rose-soft:#F6E0DC; --pista:#1F5C42; --pista-soft:#E1EEE6; --butter:#F1D9A0; --butter-ink:#6B4C0A;
+  --f-display:"Gloock","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#121815; --card:#1B231F; --ink:#EEF0EA; --muted:#A9B3AC; --line:#2B3631;
+  --rose:#F07A6E; --rose-soft:#3A1D1A; --pista:#7CC49E; --pista-soft:#1C2F26; --butter:#4C3D16; --butter-ink:#F1D9A0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#121815; --card:#1B231F; --ink:#EEF0EA; --muted:#A9B3AC; --line:#2B3631;
+  --rose:#F07A6E; --rose-soft:#3A1D1A; --pista:#7CC49E; --pista-soft:#1C2F26; --butter:#4C3D16; --butter-ink:#F1D9A0; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--paper)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 120px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:1040px;margin:0 auto}
+.narrow{max-width:700px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 0}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--ink)}
+.brand small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand b{font-family:var(--f-display);font-weight:400;font-size:1.65rem;color:var(--rose);line-height:1}
+nav.tabs{display:flex;gap:2px;margin-top:6px}
+nav.tabs a{padding:9px 14px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.93rem;border-bottom:3px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-color:var(--rose)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--rose);outline-offset:2px}
+main{padding-top:20px}
+h1,h2{font-family:var(--f-display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.005em}
+.eyebrow{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.muted{color:var(--muted)}
+/* home */
+.hero{display:grid;gap:6px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p{margin:0;max-width:60ch;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 14px}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 0;outline:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 13px;border-radius:999px;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chapter{margin-top:26px}
+.chapter-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.chapter-head .n{font-family:var(--f-display);font-size:2.2rem;color:var(--rose);line-height:1}
+.chapter-head h2{font-size:1.55rem}
+.chapter > p{margin:0 0 12px;color:var(--muted);max-width:68ch;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;max-width:100%}
+.card .meta{padding:10px 12px 12px;display:grid;gap:3px}
+.card .num{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);letter-spacing:.06em}
+.card strong{font-weight:600;line-height:1.25;font-size:.98rem}
+.card .badges{position:absolute;top:8px;right:8px;display:flex;gap:4px}
+.badge{font-family:var(--f-mono);font-size:.66rem;padding:2px 7px;border-radius:999px;background:var(--card);color:var(--pista);border:1px solid var(--line)}
+.badge.fav{color:var(--rose)}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+/* recipe */
+.back{display:inline-flex;gap:6px;color:var(--rose);text-decoration:none;font-weight:600;font-size:.92rem;margin-bottom:12px}
+.r-img{width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block}
+.r-head{display:grid;gap:8px;margin:16px 0 14px}
+.r-head h1{font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.05}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-family:var(--f-mono);font-size:.74rem;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+.favbtn{border:1px solid var(--line);background:var(--card);color:var(--rose);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.favbtn[aria-pressed="true"]{background:var(--rose);color:var(--paper);border-color:var(--rose)}
+.goal{background:var(--rose-soft);border-radius:12px;padding:13px 16px;margin-bottom:22px}
+.goal p{margin:2px 0 0}
+section.block{margin-bottom:26px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sec-head h2{font-size:1.35rem}
+.scale{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.scale button{border:0;background:transparent;color:var(--muted);font:inherit;font-family:var(--f-mono);font-size:.8rem;padding:5px 12px;cursor:pointer}
+.scale button[aria-pressed="true"]{background:var(--pista);color:var(--paper)}
+.ing-group h3{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px;font-weight:700}
+ul.ing{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+ul.ing li{border-top:1px solid var(--line)}
+ul.ing li:first-child{border-top:0}
+label.ck{display:flex;gap:11px;align-items:flex-start;padding:9px 14px;cursor:pointer}
+label.ck input{width:19px;height:19px;margin-top:2px;accent-color:var(--pista);flex:none}
+label.ck input:checked + span{color:var(--muted);text-decoration:line-through}
+mark{background:var(--butter);color:var(--butter-ink);border-radius:4px;padding:0 3px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px}
+ol.steps li::before{content:counter(s);font-family:var(--f-display);font-size:1.5rem;color:var(--rose);line-height:1.1}
+ol.steps li.done{opacity:.5}
+ol.steps li.done::before{content:"✓";color:var(--pista)}
+.step-text strong{color:var(--rose);font-weight:600}
+.step-actions{grid-column:2;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:8px;font:inherit;font-size:.85rem;font-weight:600}
+.btn.timer{background:var(--butter);border-color:transparent;color:var(--butter-ink);font-family:var(--f-mono);font-weight:500}
+.btn.primary{background:var(--rose);border-color:var(--rose);color:var(--paper)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.note strong{color:var(--rose)}
+.check{border-left:3px solid var(--pista);background:var(--pista-soft);border-radius:0 12px 12px 0;padding:12px 16px}
+.check p{margin:2px 0 0}
+.lbl{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+td.t{font-family:var(--f-mono);white-space:nowrap;color:var(--rose)}
+textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;padding:10px 12px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.pager a{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);min-width:0}
+.pager a span{font-size:.75rem;color:var(--muted)}
+.pager a strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager a.next{text-align:right}
+/* guide */
+.guide-sec{margin-bottom:24px}
+.guide-sec h2{font-size:1.4rem;margin-bottom:8px}
+.guide-sec ul,.guide-sec ol{margin:0;padding-left:20px;display:grid;gap:4px}
+/* timers */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--card);border-top:1px solid var(--line);display:flex;gap:8px;overflow-x:auto}
+.tm{flex:none;display:flex;align-items:center;gap:10px;background:var(--butter);color:var(--butter-ink);border-radius:10px;padding:8px 8px 8px 12px}
+.tm.ring{background:var(--rose);color:var(--paper);animation:pulse 1s infinite}
+.tm .l{font-size:.74rem;line-height:1.2;max-width:140px}
+.tm .c{font-family:var(--f-mono);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.tm button{border:0;background:transparent;color:inherit;font-weight:700;font-size:1.05rem;padding:2px 6px}
+@keyframes pulse{50%{opacity:.75}}
+@media (prefers-reduced-motion:reduce){.tm.ring{animation:none}.card{transition:none}.card:hover{transform:none}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:.9rem;z-index:9}
+.select{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 16px;flex:1 1 260px;max-width:420px}
+.select select{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:1.02rem;padding:9px 4px;cursor:pointer}
+.select select:focus{outline:none}
+.regnav{display:flex;gap:6px}
+.regnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:1.1rem}
+.ph{aspect-ratio:16/9;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;padding:14px;max-width:100%}
+.ph b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;line-height:1.1}
+.ph small{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+.k0{background:var(--rose-soft);color:var(--rose)}
+.k1{background:var(--pista-soft);color:var(--pista)}
+.k2{background:var(--butter);color:var(--butter-ink)}
+.r-ph{border-radius:16px;aspect-ratio:21/9}
+.r-ph b{font-size:clamp(1.6rem,5vw,2.4rem)}
+.kind{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+nav.tabs{overflow-x:auto;scrollbar-width:none}
+@media (max-width:520px){nav.tabs a{padding:9px 10px}}
+.card img{height:auto}.r-img{height:auto}
+.brand{white-space:nowrap}
+@media (max-width:520px){#count{display:none}}
+.tools.regtools{flex-wrap:nowrap}.regtools .select{min-width:0}
+.barr{display:flex;gap:6px;align-items:center}.homelink{text-decoration:none;color:var(--ink);font-weight:600}
+.k3{background:#E6EEF4;color:#2C5A7A}.k4{background:var(--rose-soft);color:var(--rose)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .k3{background:#1C2A35;color:#8DB8D6}}:root[data-theme="dark"] .k3{background:#1C2A35;color:#8DB8D6}
+.ph svg{width:64px;height:64px}
+.reg-intro{margin:0 0 14px;color:var(--muted);max-width:68ch}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a class="brand" href="#ricette"><small>Le feste</small><b>in cucina</b></a><span class="barr"><a class="pill homelink" href="../" aria-label="Torna a tutti i ricettari">‹ Ricettari</a><span class="pill" id="count"></span></span></div>
+  <nav class="tabs" aria-label="Sezioni">
+    <a href="#ricette" data-tab="ricette">Ricette</a>
+    <a href="#menu" data-tab="menu">Menu</a>
+    <a href="#preferite" data-tab="preferite">Preferite</a>
+    <a href="#guida" data-tab="guida">Guida</a>
+  </nav>
+</div></header>
+<div class="wrap"><main id="app"></main></div>
+<div class="dock" id="dock" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const DATA={"chapters": [{"n": 1, "title": "Antipasti", "lead": "Si preparano quasi tutti in anticipo: a tavola arrivano freddi o tiepidi, e in cucina resta spazio per primi e secondi."}, {"n": 2, "title": "Primi delle feste", "lead": "Paste al forno da preparare il giorno prima, brodi lunghi, primi di mare per la Vigilia."}, {"n": 3, "title": "Secondi", "lead": "Pesce per la Vigilia, arrosti e bolliti per Natale e Santo Stefano, il cotechino per Capodanno."}, {"n": 4, "title": "Contorni", "lead": "Contorni che si preparano mentre cuoce il secondo, o che migliorano preparati in anticipo."}, {"n": 5, "title": "Dolci di Natale", "lead": "Dolci della tradizione e idee veloci con panettone e pandoro."}], "recipes": [{"title": "Insalata di mare", "ch": 1, "goal": "Ogni pesce cotto il tempo giusto, condito da tiepido perché assorba il condimento.", "yield": "6 persone", "ing": [{"label": "", "items": ["500 g di calamari puliti", "500 g di polpo", "400 g di gamberi", "500 g di cozze", "500 g di vongole spurgate", "2 coste di sedano tenero", "1 carota", "succo di 2 limoni", "80 ml di olio extravergine", "1 spicchio d'aglio", "prezzemolo, sale, pepe"]}], "body": [{"t": "ol", "items": ["Cuoci il polpo in acqua bollente non salata, a fuoco basso, per 40 minuti; lascialo raffreddare nell'acqua.", "Apri cozze e vongole in padella coperta e sgusciale.", "Sbollenta i calamari ad anelli per **2 minuti** e i gamberi sgusciati per **1 minuto**: oltre diventano gommosi.", "Taglia il polpo a tocchetti, sedano e carota a fettine sottili.", "Emulsiona olio, limone, aglio schiacciato, sale e pepe. Condisci tutto ancora tiepido, aggiungi il prezzemolo.", "Togli l'aglio e lascia insaporire in frigo almeno 2 ore. Servi a temperatura ambiente."]}], "check": "Polpo tenero, calamari e gamberi morbidi; condimento fresco e acidulo; si prepara fino a un giorno prima.", "img": null}, {"title": "Salmone marinato agli agrumi", "ch": 1, "goal": "Marinatura a secco con sale e zucchero che rende il salmone compatto e lucido, da affettare sottile.", "yield": "8 persone", "ing": [{"label": "", "items": ["1 filetto di salmone freschissimo con la pelle (circa 800 g), abbattuto o surgelato almeno 96 ore", "100 g di sale grosso", "80 g di zucchero", "scorza di 1 arancia, 1 limone e 1 pompelmo", "1 cucchiaino di pepe rosa", "1 mazzetto di aneto", "Per servire: crostini di pane nero, burro, panna acida"]}], "body": [{"t": "ol", "items": ["Elimina le spine con una pinzetta.", "Mescola sale, zucchero, scorze, pepe rosa e aneto tritato.", "Stendi metà del composto in una pirofila, adagia il salmone con la pelle in basso e copri con il resto.", "Copri con pellicola, metti sopra un peso e lascia in frigo **36–48 ore**, girandolo a metà.", "Sciacqua, asciuga e affetta sottile in obliquo con un coltello lungo, lasciando la pelle."]}], "check": "Carne compatta e traslucida, color arancio intenso; sapore delicato, non salato. Si conserva in frigo 3 giorni.", "img": null}, {"title": "Baccalà mantecato su crostini", "ch": 1, "goal": "Il classico veneziano: baccalà lessato e montato con olio a filo fino a una crema bianca.", "yield": "8 persone", "ing": [{"label": "", "items": ["500 g di baccalà già dissalato", "500 ml di latte", "1 foglia di alloro", "1 spicchio d'aglio", "200 ml di olio extravergine delicato", "sale, pepe bianco, prezzemolo", "Per servire: crostini di polenta grigliata o di pane"]}], "body": [{"t": "ol", "items": ["Cuoci il baccalà con latte, acqua a coprire, alloro e aglio a fuoco dolce per 20 minuti.", "Scolalo, tieni un mestolo del liquido, togli pelle e spine.", "Lavoralo nella planetaria con la frusta a foglia (o con un cucchiaio di legno), **aggiungendo l'olio a filo** come per una maionese.", "Se diventa troppo denso, aggiungi un cucchiaio del liquido di cottura. Regola di sale e pepe.", "Servi su crostini di polenta con prezzemolo."]}], "check": "Crema bianca, soffice e filamentosa; sapore pieno di baccalà, non di olio.", "img": null}, {"title": "Crostini toscani di fegatini", "ch": 1, "goal": "Il paté rustico dei pranzi di Natale toscani, sfumato al vin santo e legato con acciughe e capperi.", "yield": "8 persone", "ing": [{"label": "", "items": ["300 g di fegatini di pollo puliti", "1 cipolla piccola", "1 costa di sedano", "1 carota", "2 filetti di acciuga", "1 cucchiaio di capperi", "80 ml di vin santo (o vino bianco secco)", "200 ml di brodo", "30 g di burro", "olio extravergine", "1 filone di pane toscano a fette"]}], "body": [{"t": "ol", "items": ["Soffriggi cipolla, sedano e carota tritati nell'olio per 8 minuti.", "Aggiungi i fegatini e rosolali a fuoco vivo 5 minuti. Sfuma con il vin santo.", "Cuoci 15 minuti a fuoco basso con un po' di brodo.", "Trita grossolanamente con acciughe, capperi e burro: **deve restare rustico, non liscio**.", "Bagna velocemente le fette di pane nel brodo caldo e spalmale con il paté. Servi tiepidi."]}], "check": "Paté morbido e lucido, profumato di vin santo; pane umido ma non zuppo.", "img": null}, {"title": "Insalata russa", "ch": 1, "goal": "Verdure a cubetti regolari cotte al dente e legate da una maionese fatta in casa.", "yield": "8 persone", "ing": [{"label": "", "items": ["400 g di patate", "200 g di carote", "200 g di piselli surgelati", "4 cetriolini sott'aceto", "2 uova sode", "Maionese: 2 tuorli a temperatura ambiente, 250 ml di olio di semi, succo di 1/2 limone, sale"]}], "body": [{"t": "ol", "items": ["Taglia patate e carote a cubetti di 1 cm, tutti uguali.", "Cuoci al vapore separatamente: carote 8 minuti, patate 7 minuti, piselli 4 minuti. **Devono restare sode.** Raffreddale.", "Per la maionese monta i tuorli con un pizzico di sale e aggiungi l'olio a filo, poi il limone.", "Mescola verdure, cetriolini a dadini e uova tritate con la maionese.", "Lascia riposare in frigo almeno 2 ore. Si prepara il giorno prima."]}], "check": "Cubetti interi e regolari; maionese che vela senza annegare; nessuna verdura sfatta.", "img": null}, {"title": "Sformatini di zucca con fonduta", "ch": 1, "goal": "Flan di zucca cotti a bagnomaria e serviti caldi con una fonduta leggera.", "yield": "6 sformatini", "ing": [{"label": "", "items": ["500 g di zucca pulita", "2 uova", "100 ml di panna", "40 g di Parmigiano", "noce moscata, sale, pepe", "burro e pangrattato per gli stampini", "Fonduta: 150 g di fontina, 150 ml di latte, 1 tuorlo"]}], "body": [{"t": "ol", "items": ["Cuoci la zucca a cubetti in forno a 200 °C per 30 minuti e frullala.", "Unisci uova, panna, Parmigiano e spezie.", "Versa negli stampini imburrati e cosparsi di pangrattato.", "Cuoci a bagnomaria a 160 °C per 35–40 minuti, finché sono sodi al centro.", "Fonduta: scalda latte e fontina a cubetti a bagnomaria finché è liscia, poi il tuorlo. **Non deve bollire.**", "Sforma su piatti caldi e nappa con la fonduta."]}], "check": "Sformatini che si sformano interi, morbidi e lisci; fonduta fluida e vellutata.", "img": null}, {"title": "Spaghetti alle vongole", "ch": 2, "goal": "Il primo della Vigilia: le vongole aprono nel vino, il loro liquido lega la pasta in padella.", "yield": "6 persone", "ing": [{"label": "", "items": ["500 g di spaghetti", "1,5 kg di vongole veraci", "3 spicchi d'aglio", "1 peperoncino", "100 ml di vino bianco secco", "80 ml di olio extravergine", "1 mazzetto di prezzemolo"]}], "body": [{"t": "ol", "items": ["**Spurga le vongole** in acqua fredda salata per 2 ore, cambiando l'acqua, poi sciacquale e scarta quelle rotte o aperte.", "Cuoci gli spaghetti in acqua poco salata, 3 minuti meno del tempo indicato.", "In una padella larga scalda olio, aglio e peperoncino, aggiungi le vongole e il vino, copri. In 3–4 minuti si aprono.", "Togli le vongole (tienine metà nel guscio) e filtra il liquido se c'è sabbia.", "Finisci la cottura degli spaghetti nel liquido delle vongole, mantecando con un filo d'olio crudo e il prezzemolo.", "Rimetti le vongole e servi subito."]}], "check": "Spaghetti al dente avvolti da una salsa leggera e lucida; nessun granello di sabbia.", "img": null}, {"title": "Linguine all'astice", "ch": 2, "goal": "Un primo da festa: l'astice tagliato a metà cuoce nel sugo di pomodorini e dà sapore a tutta la pasta.", "yield": "4 persone", "ing": [{"label": "", "items": ["2 astici da 500 g (vivi o surgelati crudi)", "360 g di linguine", "400 g di pomodorini", "2 spicchi d'aglio", "1 peperoncino", "100 ml di vino bianco", "1 cucchiaio di brandy (facoltativo)", "olio extravergine, prezzemolo"]}], "body": [{"t": "ol", "items": ["Se vivi, passa gli astici 20 minuti in freezer per stordirli. Tagliali a metà per il lungo e incrina le chele.", "Rosola l'astice dal lato della polpa in olio e aglio per 2 minuti. Sfuma con vino e brandy.", "Aggiungi i pomodorini a metà e il peperoncino, cuoci coperto 8 minuti. Togli gli astici.", "Cuoci le linguine molto al dente e finisci la cottura nel sugo, con un mestolo d'acqua.", "Rimetti gli astici, prezzemolo e un filo d'olio crudo. Servi mezzo astice a persona sopra la pasta."]}], "check": "Polpa bianca e succosa che si stacca dal guscio; sugo dolce e saporito di crostaceo.", "img": null}, {"title": "Lasagne alla bolognese", "ch": 2, "goal": "Ragù lungo, besciamella morbida e sfoglia sottile: si prepara il giorno prima e si cuoce il giorno di festa.", "yield": "8 persone (teglia 30 × 40 cm)", "ing": [{"label": "Base", "items": ["500 g di sfoglia verde o all'uovo (fresca o secca)", "120 g di Parmigiano grattugiato"]}, {"label": "Ragù", "items": ["300 g di macinato di manzo", "200 g di macinato di maiale", "100 g di pancetta tritata", "1 carota, 1 costa di sedano, 1 cipolla", "150 ml di vino bianco", "400 g di passata di pomodoro", "150 ml di latte", "sale, pepe"]}, {"label": "Besciamella", "items": ["1 litro di latte", "80 g di burro", "80 g di farina", "noce moscata, sale"]}], "body": [{"t": "ol", "items": ["Ragù: rosola pancetta e verdure tritate, aggiungi la carne e falla dorare. Sfuma con il vino, aggiungi la passata e cuoci coperto a fuoco minimo **per almeno 2 ore**, con il latte a metà cottura.", "Besciamella: burro e farina 2 minuti, poi il latte caldo a filo, finché vela il cucchiaio. Deve restare fluida.", "Se la sfoglia è fresca, sbollentala 30 secondi e asciugala su un canovaccio.", "In teglia alterna besciamella, sfoglia, ragù, besciamella e Parmigiano, per 5–6 strati. Finisci con besciamella e Parmigiano.", "Cuoci a 180 °C per 35–40 minuti. **Lascia riposare 15 minuti** prima di tagliare."]}], "check": "Strati netti al taglio; sfoglia morbida, bordi croccanti; ragù denso, non acquoso.", "img": null}, {"title": "Cappelletti in brodo di cappone", "ch": 2, "goal": "Il primo del pranzo di Natale in Emilia e Romagna: cappelletti piccoli in un brodo lungo e limpido.", "yield": "8 persone", "ing": [{"label": "Brodo", "items": ["1/2 cappone (o 1 gallina)", "500 g di manzo da brodo (biancostato)", "1 cipolla, 1 carota, 1 costa di sedano", "4 litri di acqua fredda, sale"]}, {"label": "Sfoglia", "items": ["400 g di farina 00", "4 uova"]}, {"label": "Ripieno", "items": ["150 g di lonza di maiale", "100 g di petto di cappone o pollo", "80 g di mortadella", "150 g di Parmigiano", "1 uovo", "noce moscata, scorza di limone", "burro"]}], "body": [{"t": "ol", "items": ["Brodo: metti carni e verdure in acqua fredda, porta a sobbollire e schiuma. **Cuoci 3 ore senza far bollire**, sala alla fine, filtra e sgrassa.", "Ripieno: rosola lonza e petto nel burro, trita finissimi con la mortadella, unisci Parmigiano, uovo, noce moscata e scorza.", "Stendi la sfoglia sottile (0,6 mm) e taglia quadrati da 4 cm.", "Metti al centro un po' di ripieno, chiudi a triangolo e unisci le punte attorno al dito.", "Cuoci i cappelletti nel brodo bollente per 3–4 minuti. Servi con Parmigiano."]}], "check": "Brodo limpido e dorato, saporito; cappelletti chiusi, sfoglia sottile e al dente.", "img": null}, {"title": "Cannelloni ricotta e spinaci", "ch": 2, "goal": "Un primo al forno vegetariano: tubi di pasta ripieni, con besciamella e pomodoro.", "yield": "6 persone", "ing": [{"label": "", "items": ["12 cannelloni secchi da riempire a crudo (o 12 rettangoli di sfoglia fresca)", "500 g di spinaci", "500 g di ricotta", "80 g di Parmigiano", "1 uovo", "noce moscata, sale, pepe", "700 ml di besciamella (dosi delle lasagne, ridotte)", "400 ml di passata di pomodoro cotta 15 minuti con olio e basilico"]}], "body": [{"t": "ol", "items": ["Cuoci gli spinaci 3 minuti, strizzali bene e tritali.", "Mescola spinaci, ricotta, 50 g di Parmigiano, uovo e spezie. Metti il ripieno in una sac à poche.", "Stendi metà del pomodoro sul fondo della teglia, riempi i cannelloni e adagiali uno accanto all'altro.", "Copri con la besciamella, il pomodoro rimasto a cucchiaiate e il resto del Parmigiano.", "**Assicurati che i cannelloni siano tutti coperti di salsa**: le parti scoperte restano dure. Cuoci a 180 °C per 35–40 minuti."]}], "check": "Pasta cotta e morbida dappertutto; ripieno compatto; superficie gratinata.", "img": null}, {"title": "Risotto allo spumante", "ch": 2, "goal": "Il risotto del cenone di Capodanno: lo spumante sfuma la tostatura e completa la mantecatura.", "yield": "6 persone", "ing": [{"label": "", "items": ["480 g di riso Carnaroli", "1 scalogno", "300 ml di spumante brut", "1,5 litri di brodo vegetale caldo", "70 g di burro freddo", "80 g di Parmigiano grattugiato", "sale, pepe bianco"]}], "body": [{"t": "ol", "items": ["Appassisci lo scalogno tritato in 20 g di burro, senza colorarlo.", "Tosta il riso 2–3 minuti, poi sfuma con 200 ml di spumante.", "Cuoci aggiungendo il brodo bollente a mestoli, mescolando spesso, per 16–17 minuti.", "Spegni, aggiungi gli ultimi 100 ml di spumante, il burro freddo e il Parmigiano. **Manteca muovendo con forza la casseruola.**", "Riposo coperto 1 minuto e servi."]}], "check": "Risotto all'onda, chicchi al dente; profumo leggero di spumante, acidità che pulisce il burro.", "img": null}, {"title": "Pasta al forno napoletana", "ch": 2, "goal": "La pasta al forno della domenica e delle feste: ragù, polpettine, uova sode e formaggi filanti.", "yield": "8 persone", "ing": [{"label": "", "items": ["600 g di ziti spezzati o mezzi rigatoni", "1 litro di ragù di pomodoro (passata cotta 1 ora con carne di maiale)", "300 g di macinato misto per polpettine", "1 uovo per le polpette, pane ammollato, Parmigiano", "3 uova sode", "300 g di fior di latte o provola", "150 g di salame napoletano a cubetti (facoltativo)", "100 g di Parmigiano"]}], "body": [{"t": "ol", "items": ["Prepara polpettine grandi come nocciole e friggile o cuocile in forno.", "Cuoci la pasta molto al dente (metà del tempo) e condiscila con metà del ragù.", "In teglia alterna pasta, polpettine, uova sode a fette, formaggio a dadini, salame, ragù e Parmigiano.", "Finisci con ragù e Parmigiano.", "Cuoci a 180 °C per 35 minuti. Lascia riposare 15 minuti prima di servire."]}], "check": "Si taglia a quadrotti che stanno in piedi; dentro filante e saporita; crosticina in superficie.", "img": null}, {"title": "Tagliatelle ai funghi porcini", "ch": 2, "goal": "Un primo vegetariano delle feste: porcini trifolati e una mantecatura al burro e prezzemolo.", "yield": "6 persone", "ing": [{"label": "", "items": ["500 g di tagliatelle all'uovo", "600 g di funghi porcini freschi (o 50 g secchi + 400 g di champignon)", "2 spicchi d'aglio", "60 g di burro", "olio extravergine", "1 mazzetto di prezzemolo", "60 g di Parmigiano", "sale, pepe"]}], "body": [{"t": "ol", "items": ["Pulisci i porcini con un panno umido, senza lavarli, e tagliali a fette.", "Rosolali in padella molto calda con olio e aglio, **pochi per volta**, per 5 minuti. Sala solo alla fine.", "Cuoci le tagliatelle 1 minuto meno del tempo indicato.", "Saltale con i funghi, il burro e un mestolo d'acqua di cottura.", "Prezzemolo, Parmigiano e pepe al momento di servire."]}], "check": "Funghi dorati e sodi; pasta lucida e cremosa; profumo intenso di porcini.", "img": null}, {"title": "Baccalà fritto", "ch": 3, "goal": "La frittura della Vigilia: baccalà dissalato in una pastella leggera, dorato e croccante.", "yield": "6 persone", "ing": [{"label": "", "items": ["1 kg di baccalà già dissalato", "200 g di farina 00", "300 ml di acqua frizzante ghiacciata", "1 cucchiaino di lievito istantaneo per salati (facoltativo)", "olio di semi di arachide per friggere", "limoni"]}], "body": [{"t": "ol", "items": ["Togli pelle e spine e taglia il baccalà in pezzi da 5 cm. **Asciugalo molto bene.**", "Prepara la pastella mescolando farina e acqua ghiacciata (e lievito, se lo usi) fino a una crema fluida. Lasciala in frigo 15 minuti.", "Scalda l'olio a 175 °C.", "Immergi il baccalà nella pastella, scola l'eccesso e friggi pochi pezzi alla volta per 4–5 minuti.", "Scola su carta e servi subito con spicchi di limone. Non salare: il baccalà è già sapido."]}], "check": "Pastella dorata, sottile e croccante; dentro il baccalà bianco e a scaglie; non unto.", "img": null}, {"title": "Orata al forno con patate e olive", "ch": 3, "goal": "Il pesce intero cotto sopra le patate, che si insaporiscono con il suo sugo.", "yield": "4 persone", "ing": [{"label": "", "items": ["2 orate da 600 g, eviscerate e squamate", "800 g di patate", "150 g di pomodorini", "80 g di olive taggiasche", "2 spicchi d'aglio", "rosmarino, prezzemolo", "1 limone", "100 ml di vino bianco", "olio extravergine, sale, pepe"]}], "body": [{"t": "ol", "items": ["Taglia le patate a fette di 5 mm, condiscile con olio, sale, aglio e rosmarino e cuocile 20 minuti a 200 °C.", "Riempi la pancia delle orate con limone, prezzemolo e sale.", "Adagia i pesci sulle patate, aggiungi pomodorini, olive e vino.", "Cuoci a 200 °C per 20–25 minuti, fino a **55 °C al cuore**, o finché la pinna dorsale si stacca tirandola.", "Sfiletta a tavola e servi con le patate e il fondo di cottura."]}], "check": "Carne bianca e umida che si stacca dalla lisca; patate dorate e insaporite.", "img": null}, {"title": "Gamberoni gratinati", "ch": 3, "goal": "Gamberoni aperti a libro, coperti di pangrattato aromatico e gratinati pochi minuti.", "yield": "6 persone", "ing": [{"label": "", "items": ["18 gamberoni", "80 g di pangrattato", "2 cucchiai di prezzemolo tritato", "1 spicchio d'aglio", "scorza di 1 limone", "30 g di Parmigiano (facoltativo)", "olio extravergine, sale, pepe"]}], "body": [{"t": "ol", "items": ["Taglia i gamberoni sul dorso con le forbici, togli il budello e aprili a libro lasciando il guscio.", "Mescola pangrattato, prezzemolo, aglio tritato, scorza, Parmigiano e olio fino a un composto umido.", "Disponi i gamberoni in teglia e copri la polpa con il pangrattato.", "Cuoci sotto il grill a 220 °C per **5–6 minuti**, finché la crosta è dorata.", "Servi subito con un filo d'olio e limone."]}], "check": "Crosta dorata e croccante; polpa appena cotta, ancora succosa.", "img": null}, {"title": "Cappone ripieno al forno", "ch": 3, "goal": "Il secondo del pranzo di Natale: il cappone ripieno di carne e castagne, arrostito lentamente.", "yield": "8 persone", "ing": [{"label": "", "items": ["1 cappone da 2,5–3 kg pulito", "250 g di salsiccia", "150 g di macinato di vitello", "150 g di castagne lessate", "50 g di pane ammollato nel latte", "1 uovo", "40 g di Parmigiano", "rosmarino, salvia", "100 g di burro morbido", "200 ml di vino bianco", "300 ml di brodo"]}], "body": [{"t": "ol", "items": ["Mescola salsiccia, vitello, castagne sbriciolate, pane strizzato, uovo e Parmigiano.", "Sala e pepa l'interno del cappone, riempilo senza pressare e cuci l'apertura con spago da cucina.", "Massaggia la pelle con burro, sale ed erbe. Lega le cosce.", "Cuoci a 180 °C per **circa 2 ore e mezza** (50 minuti ogni kg), bagnando ogni 20 minuti con vino e brodo.", "Controlla con il termometro: **75 °C nella parte spessa della coscia** e 70 °C nel ripieno. Riposo 15 minuti, poi taglia."]}], "check": "Pelle dorata e croccante; carne succosa; ripieno cotto e compatto che non si sbriciola.", "img": null}, {"title": "Arista di maiale alle mele", "ch": 3, "goal": "Il carré di maiale arrosto con le mele che cuociono nel suo sugo.", "yield": "6 persone", "ing": [{"label": "", "items": ["1,2 kg di arista di maiale (lonza con o senza osso)", "3 mele Renette", "2 spicchi d'aglio", "rosmarino, salvia, finocchietto", "200 ml di vino bianco o sidro", "30 g di burro", "olio extravergine, sale, pepe"]}], "body": [{"t": "ol", "items": ["Trita aglio ed erbe con sale e pepe; pratica dei tagli nella carne e riempili con il trito, poi strofinalo fuori.", "Lega l'arista con lo spago e rosolala in una teglia da forno su tutti i lati.", "Sfuma con il vino e cuoci a 180 °C per 50–60 minuti.", "Aggiungi le mele a spicchi e il burro negli ultimi 25 minuti.", "Togli a **62 °C al cuore**, copri con alluminio e lascia riposare 10 minuti. Affetta e servi con le mele e il fondo."]}], "check": "Carne rosata e succosa, non stopposa; mele morbide e caramellate.", "img": null}, {"title": "Cotechino con lenticchie", "ch": 3, "goal": "Il piatto di Capodanno: cotechino cotto lentamente e lenticchie in umido, che portano fortuna.", "yield": "6 persone", "ing": [{"label": "Cotechino", "items": ["1 cotechino crudo da 800 g (o precotto)"]}, {"label": "Lenticchie", "items": ["400 g di lenticchie piccole", "1 cipolla, 1 carota, 1 costa di sedano", "2 cucchiai di passata di pomodoro", "1 foglia di alloro", "1 litro di brodo vegetale", "olio extravergine, sale, pepe"]}], "body": [{"t": "ol", "items": ["Cotechino crudo: bucalo con uno stecchino, mettilo in acqua fredda e **cuocilo a fuoco bassissimo per 3 ore**. Precotto: segui le istruzioni della confezione (di solito 20 minuti nella busta).", "Lenticchie: soffriggi le verdure tritate nell'olio, aggiungi lenticchie, passata, alloro e brodo caldo a coprire.", "Cuoci 35–40 minuti, finché tenere ma intere, aggiungendo brodo se serve.", "Affetta il cotechino a fette spesse 1 cm e adagiale sulle lenticchie."]}], "check": "Cotechino morbido e compatto, fette che non si sbriciolano; lenticchie intere in un sugo denso.", "img": null}, {"title": "Bollito misto con salsa verde", "ch": 3, "goal": "Tagli diversi di carne cotti nello stesso brodo, con una salsa verde piemontese.", "yield": "8 persone", "ing": [{"label": "Bollito", "items": ["1 kg di manzo (punta di petto o cappello del prete)", "500 g di lingua di manzo (facoltativa)", "1/2 gallina o cappone", "1 cipolla, 2 carote, 2 coste di sedano", "sale grosso, pepe in grani"]}, {"label": "Salsa verde", "items": ["1 mazzo grande di prezzemolo", "2 filetti di acciuga", "1 cucchiaio di capperi", "1 uovo sodo", "1 fetta di pane senza crosta ammollata nell'aceto", "1 spicchio d'aglio", "150 ml di olio extravergine"]}], "body": [{"t": "ol", "items": ["Porta a bollore l'acqua con le verdure e il sale. **Immergi il manzo solo quando bolle**: la carne resta più saporita.", "Dopo 1 ora aggiungi la lingua; dopo 2 ore la gallina. Cuoci tutto a fuoco basso per altri 1 ora e mezza.", "Spella la lingua ancora calda.", "Salsa verde: trita prezzemolo, acciughe, capperi, uovo, pane strizzato e aglio, poi unisci l'olio.", "Affetta le carni e servile calde con un mestolo di brodo, salsa verde e purè."]}], "check": "Carni tenere che si tagliano senza sfilacciarsi; salsa verde brillante e acidula. Il brodo resta per i cappelletti.", "img": null}, {"title": "Sformato di patate e funghi", "ch": 3, "goal": "Un secondo vegetariano da festa: strati di patate, funghi e formaggio filante, gratinati.", "yield": "6 persone", "ing": [{"label": "", "items": ["1,2 kg di patate a pasta gialla", "500 g di funghi misti (champignon, porcini, finferli)", "2 spicchi d'aglio", "200 ml di panna o besciamella", "200 g di fontina o provola", "60 g di Parmigiano", "timo, prezzemolo", "burro, olio, sale, pepe"]}], "body": [{"t": "ol", "items": ["Lessa le patate con la buccia per 15 minuti: devono restare sode. Pelale e tagliale a fette di 5 mm.", "Trifola i funghi in padella con olio e aglio per 8 minuti.", "In una pirofila imburrata alterna patate, funghi, formaggio a fette, panna, timo, sale e pepe.", "Finisci con patate, Parmigiano e fiocchi di burro.", "Cuoci a 190 °C per 30 minuti, finché la superficie è dorata. Riposo 10 minuti."]}], "check": "Strati che si tagliano netti; formaggio filante; superficie croccante e dorata.", "img": null}, {"title": "Insalata di rinforzo", "ch": 4, "goal": "Il contorno della Vigilia napoletana: cavolfiore, sottaceti, olive e acciughe, \"rinforzato\" ogni giorno fino a Capodanno.", "yield": "8 persone", "ing": [{"label": "", "items": ["1 cavolfiore grande", "150 g di papaccelle (peperoni sottaceto) o peperoni in agrodolce", "100 g di giardiniera", "100 g di olive nere di Gaeta", "80 g di olive verdi", "1 cucchiaio di capperi", "6 filetti di acciuga", "80 ml di olio extravergine", "40 ml di aceto di vino bianco", "sale"]}], "body": [{"t": "ol", "items": ["Dividi il cavolfiore in cimette e lessale in acqua salata **per 5–6 minuti**: devono restare croccanti.", "Scolale, lasciale raffreddare e condiscile con olio, aceto e sale.", "Aggiungi papaccelle a pezzi, giardiniera, olive, capperi e acciughe.", "Lascia insaporire almeno 3 ore. Si conserva in frigo e si \"rinforza\" con altri sottaceti."]}], "check": "Cavolfiore croccante; sapore deciso, acidulo e sapido.", "img": null}, {"title": "Patate al forno croccanti", "ch": 4, "goal": "Sbollentate e poi arrostite: fuori croccanti come patatine, dentro morbide.", "yield": "6 persone", "ing": [{"label": "", "items": ["1,2 kg di patate a pasta gialla", "60 ml di olio extravergine", "2 spicchi d'aglio in camicia", "rosmarino", "sale grosso"]}], "body": [{"t": "ol", "items": ["Taglia le patate a spicchi e lessale in acqua salata **per 6 minuti** dal bollore.", "Scolale e scuotile nella pentola con il coperchio: i bordi si sfrangiano e diventeranno croccanti.", "Scalda l'olio in teglia nel forno a 220 °C per 5 minuti.", "Versa le patate nell'olio caldo con aglio e rosmarino, in un solo strato.", "Cuoci 40–45 minuti, girandole a metà. Sale grosso alla fine."]}], "check": "Croccanti e dorate fuori, morbide dentro; non unte.", "img": null}, {"title": "Cavoletti di Bruxelles con pancetta e castagne", "ch": 4, "goal": "Cavoletti arrostiti, dolci e non amari, con pancetta croccante e castagne.", "yield": "6 persone", "ing": [{"label": "", "items": ["600 g di cavoletti di Bruxelles", "100 g di pancetta a cubetti", "200 g di castagne lessate e pelate", "20 g di burro", "1 cucchiaio di miele (facoltativo)", "sale, pepe"]}], "body": [{"t": "ol", "items": ["Pulisci i cavoletti e tagliali a metà.", "Sbollentali 3 minuti in acqua salata e asciugali.", "Rosola la pancetta in padella senza grassi finché croccante.", "Aggiungi burro, cavoletti con il taglio verso il basso e castagne. **Lasciali dorare 5 minuti senza muoverli.**", "Un filo di miele, pepe e servi."]}], "check": "Cavoletti dorati sul taglio e teneri dentro; nessun sapore di cavolo bollito.", "img": null}, {"title": "Puntarelle alla romana", "ch": 4, "goal": "Il contorno invernale romano: germogli di cicoria croccanti con salsa di acciughe e aglio.", "yield": "4 persone", "ing": [{"label": "", "items": ["1 kg di puntarelle (o 400 g già pulite)", "4 filetti di acciuga", "1 spicchio d'aglio", "1 cucchiaio di aceto di vino bianco", "60 ml di olio extravergine"]}], "body": [{"t": "ol", "items": ["Stacca i germogli e tagliali a strisce sottili per il lungo.", "**Mettili in acqua e ghiaccio per almeno 1 ora**: si arricciano e diventano croccanti.", "Pesta nel mortaio aglio e acciughe, poi aggiungi aceto e olio emulsionando.", "Scola bene le puntarelle, asciugale e condiscile al momento di servire."]}], "check": "Puntarelle arricciate e croccanti; condimento sapido che non le ammorbidisce.", "img": null}, {"title": "Purè di patate", "ch": 4, "goal": "Un purè liscio e burroso, perfetto con bollito e cappone.", "yield": "6 persone", "ing": [{"label": "", "items": ["1 kg di patate farinose", "200 ml di latte intero", "80 g di burro", "50 g di Parmigiano", "noce moscata, sale"]}], "body": [{"t": "ol", "items": ["Lessa le patate con la buccia partendo da acqua fredda salata, finché tenere (30–40 minuti).", "Pelale calde e passale subito allo schiacciapatate. **Non usare il frullatore**: diventa colloso.", "Sul fuoco basso aggiungi il burro a pezzi, poi il latte caldo a filo, mescolando con la frusta.", "Unisci Parmigiano, noce moscata e sale."]}], "check": "Liscio, soffice e lucido; non colloso.", "img": null}, {"title": "Struffoli", "ch": 5, "goal": "Palline di pasta fritte e avvolte nel miele con canditi e confettini: il dolce di Natale napoletano.", "yield": "8 persone", "ing": [{"label": "", "items": ["400 g di farina 00", "3 uova", "50 g di burro morbido", "40 g di zucchero", "1 cucchiaio di liquore all'anice o limoncello", "scorza di 1 limone e 1 arancia", "1 pizzico di sale", "olio di semi per friggere", "300 g di miele millefiori", "100 g di canditi (cedro, arancia, zucca)", "confettini colorati (diavulilli)"]}], "body": [{"t": "ol", "items": ["Impasta farina, uova, burro, zucchero, liquore, scorze e sale fino a un panetto liscio. Riposo 30 minuti coperto.", "Forma cordoncini spessi come un dito e taglia tocchetti da 1 cm.", "Friggi pochi per volta in olio a 170 °C per 2–3 minuti, finché dorati. Scola su carta.", "Scalda il miele a fuoco basso finché diventa fluido, **senza farlo bollire**.", "Togli dal fuoco, aggiungi gli struffoli e i canditi e mescola per glassarli.", "Disponili a ciambella su un piatto e decora con i confettini. Si preparano anche 2 giorni prima."]}], "check": "Palline dorate, leggere e croccanti, tutte uguali; miele lucido che le tiene insieme senza colare.", "img": null}, {"title": "Tronchetto di Natale", "ch": 5, "goal": "Un rotolo di pasta biscotto farcito di crema al cioccolato, coperto di ganache rigata come una corteccia.", "yield": "10 persone", "ing": [{"label": "Pasta biscotto", "items": ["4 uova", "100 g di zucchero", "80 g di farina 00", "20 g di cacao amaro"]}, {"label": "Farcia", "items": ["250 ml di panna fresca", "150 g di cioccolato fondente", "150 g di mascarpone", "30 g di zucchero a velo"]}, {"label": "Ganache", "items": ["200 g di cioccolato fondente", "200 ml di panna"]}], "body": [{"t": "ol", "items": ["Monta uova e zucchero per 10 minuti fino al nastro, incorpora farina e cacao setacciati.", "Stendi su una teglia 30 × 40 cm con carta forno e cuoci a 220 °C per **6–7 minuti**.", "Capovolgi su un canovaccio spolverato di zucchero e arrotola ancora caldo con il canovaccio. Lascia raffreddare.", "Farcia: sciogli il cioccolato nella panna calda, raffredda in frigo 1 ora, poi monta con mascarpone e zucchero a velo.", "Srotola, spalma la farcia e riarrotola. Taglia un pezzo in obliquo e appoggialo di lato come un ramo.", "Ganache: versa la panna calda sul cioccolato, mescola e lascia addensare. Copri il tronchetto e riga con una forchetta. Zucchero a velo come neve."]}], "check": "Spirale regolare al taglio; base morbida che non si è crepata; ganache lucida rigata come corteccia.", "img": null}, {"title": "Tiramisù al pandoro", "ch": 5, "goal": "Il tiramisù delle feste con il pandoro al posto dei savoiardi: si prepara in 20 minuti e usa gli avanzi.", "yield": "8 persone", "ing": [{"label": "", "items": ["1 pandoro da 750 g (anche avanzato)", "500 g di mascarpone", "200 ml di panna fresca", "4 tuorli pastorizzati o 4 tuorli con 100 g di zucchero portati a 82 °C a bagnomaria", "80 g di zucchero", "300 ml di caffè freddo (o latte e cacao per i bambini)", "cacao amaro, scaglie di cioccolato"]}], "body": [{"t": "ol", "items": ["Taglia il pandoro a fette orizzontali spesse 1,5 cm.", "Monta i tuorli con lo zucchero, aggiungi il mascarpone, poi la panna semi-montata.", "Fodera una pirofila con le fette di pandoro e **bagnale leggermente** con il caffè: il pandoro assorbe più dei savoiardi.", "Alterna crema e pandoro, finendo con la crema.", "Frigo almeno 4 ore. Cacao e scaglie di cioccolato prima di servire."]}], "check": "Fetta che sta in piedi; pandoro morbido ma non fradicio; crema soffice.", "img": null}, {"title": "Salame di cioccolato", "ch": 5, "goal": "Il dolce senza forno: biscotti spezzati legati con cioccolato e burro, arrotolati a salame.", "yield": "2 salami (12 fette ciascuno)", "ing": [{"label": "", "items": ["300 g di biscotti secchi", "150 g di cioccolato fondente", "150 g di burro", "100 g di zucchero", "2 cucchiai di cacao amaro", "2 uova pastorizzate o 100 ml di latte condensato", "50 g di nocciole tostate", "2 cucchiai di rum (facoltativo)", "zucchero a velo"]}], "body": [{"t": "ol", "items": ["Spezza i biscotti a pezzi grossolani, non in polvere.", "Sciogli cioccolato e burro a bagnomaria, aggiungi zucchero, cacao, rum e le uova (o il latte condensato).", "Unisci biscotti e nocciole e mescola bene.", "Dividi in due, arrotola ognuna in un cilindro nella carta forno, stringendo le estremità come una caramella.", "Frigo almeno 4 ore. Rotola nello zucchero a velo e lega con lo spago come un salame."]}], "check": "Fette compatte con i pezzi di biscotto visibili come il grasso del salame; non si sbriciola.", "img": null}, {"title": "Panettone farcito alla crema", "ch": 5, "goal": "Il panettone comprato diventa un dolce da festa: svuotato e riempito di crema al mascarpone e cioccolato.", "yield": "10 persone", "ing": [{"label": "", "items": ["1 panettone da 1 kg", "250 g di mascarpone", "200 ml di panna fresca", "60 g di zucchero a velo", "1 cucchiaino di vaniglia", "80 g di gocce di cioccolato o canditi", "2 cucchiai di liquore all'arancia (facoltativo)", "Per finire: zucchero a velo o glassa di cioccolato"]}], "body": [{"t": "ol", "items": ["Taglia la calotta del panettone, alta circa 3 cm, e tienila da parte.", "Con un coltello lungo incidi l'interno a 1,5 cm dai bordi e **svuotalo lasciando una parete spessa**. Tieni l'interno.", "Monta mascarpone, panna, zucchero a velo e vaniglia, poi unisci le gocce di cioccolato.", "Spennella l'interno con il liquore, riempi alternando crema e cubetti di panettone tolto.", "Rimetti la calotta e lascia in frigo almeno 2 ore. Zucchero a velo prima di servire."]}], "check": "Fetta con strati di crema e panettone; esterno integro; crema compatta che non cola.", "img": null}, {"title": "Ricciarelli di Siena", "ch": 5, "goal": "I biscotti di mandorle morbidi e screpolati del Natale senese.", "yield": "circa 24 ricciarelli", "ing": [{"label": "", "items": ["250 g di farina di mandorle", "200 g di zucchero a velo + quello per rotolare", "2 albumi (circa 70 g)", "scorza di 1 arancia", "1 cucchiaino di estratto di vaniglia", "qualche goccia di estratto di mandorla amara", "1 pizzico di lievito per dolci"]}], "body": [{"t": "ol", "items": ["Mescola farina di mandorle, zucchero a velo, lievito e scorza.", "Monta gli albumi a neve morbida e incorporali con gli aromi: ottieni un impasto morbido e appiccicoso.", "**Lascia riposare l'impasto in frigo una notte**: si asciuga e si lavora meglio.", "Forma losanghe allungate da 25 g, rotolale nello zucchero a velo e disponile su carta forno.", "Cuoci a 150 °C per 15–18 minuti: devono restare chiari, con la superficie screpolata."]}], "check": "Superficie bianca e screpolata; dentro morbidi e umidi; profumo di arancia e mandorla.", "img": null}], "intro": [{"h": "", "items": ["Sette menu completi, dalla Vigilia all'Epifania, e 33 ricette da combinare come vuoi. Le dosi sono indicate in ogni ricetta: con i tasti ½ e × 2 le adatti al numero di ospiti."]}, {"h": "Cosa fare prima", "items": ["**3 giorni prima:** spesa di tutto ciò che si conserva; metti il baccalà a dissalare (cambia l'acqua 3 volte al giorno); prepara il salmone marinato.", "**2 giorni prima:** brodo di cappone (si sgrassa meglio freddo), ragù per lasagne e pasta al forno, struffoli, salame di cioccolato, impasto dei ricciarelli.", "**Il giorno prima:** lasagne e cannelloni montati in teglia e coperti in frigo; cappelletti chiusi e congelati su un vassoio; insalata russa, insalata di mare, insalata di rinforzo; tronchetto e tiramisù.", "**La mattina:** cappone in forno a mezzogiorno meno 3 ore; patate tagliate in acqua fredda; tavola apparecchiata.", "**L'ultima ora:** pasta e risotti, fritture, gratinature e contorni saltati. Tutto il resto deve essere già pronto."]}, {"h": "Consigli per le feste", "items": ["Scegli al massimo **un piatto all'ultimo minuto** per portata: una frittura o un risotto, non entrambi.", "Tieni il forno per il secondo: lasagne e sformati si scaldano a 160 °C mentre il secondo riposa.", "Il brodo del bollito di Santo Stefano è perfetto per i cappelletti di Capodanno: congelalo in porzioni.", "Avanzi: cappone e bollito diventano polpette o ripieno per i cannelloni; il pandoro diventa tiramisù; il panettone si tosta per la colazione."]}], "guide": [{"h": "Quanto cucinare a persona", "rows": [["Portata", "Dose a persona", "Note"], ["Antipasto", "80–120 g", "se ce ne sono più di uno, metà dose ciascuno"], ["Pasta secca", "80–100 g", "in un menu lungo bastano 70 g"], ["Pasta fresca ripiena", "120–150 g", "in brodo: 100 g"], ["Risotto", "70–80 g di riso", ""], ["Pesce intero", "300–350 g", "pesato prima di pulirlo"], ["Carne senza osso", "180–200 g", "arrosti, filetto"], ["Carne con osso", "300–350 g", "cappone, arista con osso"], ["Contorno", "150–200 g", ""], ["Dolce", "1 fetta + 2–3 biscotti", "a Natale si assaggia di tutto"]]}, {"h": "Temperature al cuore", "rows": [["Alimento", "Al cuore", "Come resta"], ["Cappone, tacchino", "75 °C nella coscia", "cotto e succoso"], ["Maiale (arista)", "62 °C", "rosato"], ["Manzo arrosto", "52–55 °C", "al sangue / rosa"], ["Pesce intero", "55 °C", "carne perlacea"], ["Ripieno di carne", "70 °C", "cotto e sicuro"]]}]};
+const IMG={};
+const R=DATA.recipes.map((r,i)=>Object.assign(r,{i,num:i+1,slug:r.title.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}));
+const REG=[{"name": "Vigilia di Natale", "intro": "La cena di magro della tradizione: tutto pesce, dall'antipasto al secondo.", "items": [{"link": "Insalata di mare"}, {"link": "Spaghetti alle vongole"}, {"link": "Baccalà fritto"}, {"link": "Insalata di rinforzo"}, {"link": "Struffoli"}]}, {"name": "Pranzo di Natale", "intro": "Il pranzo lungo: crostini, brodo, arrosto e il dolce di Natale.", "items": [{"link": "Crostini toscani di fegatini"}, {"link": "Cappelletti in brodo di cappone"}, {"link": "Cappone ripieno al forno"}, {"link": "Patate al forno croccanti"}, {"link": "Tronchetto di Natale"}]}, {"name": "Santo Stefano", "intro": "Il giorno dopo: piatti da preparare in anticipo e idee per gli avanzi.", "items": [{"link": "Insalata russa"}, {"link": "Lasagne alla bolognese"}, {"link": "Bollito misto con salsa verde"}, {"link": "Purè di patate"}, {"link": "Tiramisù al pandoro"}]}, {"name": "Cenone di Capodanno", "intro": "Salmone, astice, cotechino e lenticchie per l'anno nuovo, e un panettone farcito a mezzanotte.", "items": [{"link": "Salmone marinato agli agrumi"}, {"link": "Linguine all'astice"}, {"link": "Cotechino con lenticchie"}, {"link": "Cavoletti di Bruxelles con pancetta e castagne"}, {"link": "Panettone farcito alla crema"}]}, {"name": "Epifania in famiglia", "intro": "Un pranzo di festa più semplice per chiudere le vacanze.", "items": [{"link": "Baccalà mantecato su crostini"}, {"link": "Pasta al forno napoletana"}, {"link": "Arista di maiale alle mele"}, {"link": "Patate al forno croccanti"}, {"link": "Ricciarelli di Siena"}]}, {"name": "Menu vegetariano delle feste", "intro": "Un menu completo senza carne né pesce, ricco come quello tradizionale.", "items": [{"link": "Sformatini di zucca con fonduta"}, {"link": "Cannelloni ricotta e spinaci"}, {"link": "Sformato di patate e funghi"}, {"link": "Puntarelle alla romana"}, {"link": "Salame di cioccolato"}]}, {"name": "Capodanno leggero", "intro": "Per una cena di fine anno meno impegnativa, con il risotto allo spumante.", "items": [{"link": "Gamberoni gratinati"}, {"link": "Risotto allo spumante"}, {"link": "Orata al forno con patate e olive"}, {"link": "Puntarelle alla romana"}, {"link": "Tiramisù al pandoro"}]}];
+const KIND=["Antipasto","Primo","Secondo","Contorno","Dolce"];
+const ORN='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30 C20 22 12 26 8 18 C18 16 24 20 32 30Z" fill="currentColor" opacity=".55"/><path d="M32 30 C44 22 52 26 56 18 C46 16 40 20 32 30Z" fill="currentColor" opacity=".55"/><path d="M32 30 C26 42 30 50 24 58 C20 48 24 40 32 30Z" fill="currentColor" opacity=".4"/><circle cx="32" cy="33" r="5" fill="currentColor"/><circle cx="25" cy="38" r="4" fill="currentColor"/><circle cx="39" cy="38" r="4" fill="currentColor"/></svg>';
+const slugify=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const REGR=[];
+REG.forEach(g=>g.items.forEach((it,k)=>{if(it.link){it.ref=R.find(r=>r.title===it.link)}else{Object.assign(it,{reg:g.name,kind:k,slug:"reg-"+slugify(it.title),num:0});REGR.push(it);it.ref=it}it.k=k}));
+const findR=slug=>R.find(x=>x.slug===slug)||REGR.find(x=>x.slug===slug);
+const KEY="feste-v1";
+let S={fav:{},done:{},steps:{},ing:{},notes:{},scale:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+const img=r=>IMG[String(r.img).padStart(2,"0")];
+let filter={ch:0,q:""};
+
+function scaleText(s,f){
+  let t=esc(s);if(f===1)return md(s);
+  const fmt=n=>{let v=n>=100?Math.round(n/5)*5:n>=10?Math.round(n):Math.round(n*2)/2;return String(v).replace(".",",")};
+  const num=x=>parseFloat(x.replace(",","."));
+  const unit=/(\d+(?:,\d+)?)(\s*[–-]\s*(\d+(?:,\d+)?))?(\s*(?:g|kg|ml|l|litri?|uova|uovo|tuorli|tuorlo|albumi|albume|cucchiai|cucchiaio|cucchiaini|cucchiaino|bacche?|spicchi?|mele|porri|limoni?|arance?)\b)/g;
+  let first=-1;
+  t=t.replace(unit,(m,a,rng,b,u,off)=>{if(first<0)first=off;return `<mark>${fmt(num(a)*f)}${b?"–"+fmt(num(b)*f):""}</mark>${u}`});
+  if(first!==0)t=t.replace(/^(\d+)(\s+)(?!cm|mm|°|%|x|×)([a-zàèéìòù])/i,(m,a,sp,c)=>`<mark>${fmt(+a*f)}</mark>${sp}${c}`);
+  return t.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+}
+function timersIn(s){
+  const out=[];const re=/(\d+)(?:\s*[–-]\s*(\d+))?\s*(secondi|minuti|minuto|ore|ora)\b/g;let m;
+  while((m=re.exec(s))&&out.length<2){const a=+m[1],u=m[3];const mul=u.startsWith("sec")?1:u.startsWith("min")?60:3600;
+    if(a*mul>0&&a*mul<=36*3600)out.push({secs:a*mul,label:m[0].replace(/minuti|minuto/,"min").replace(/secondi/,"s").replace(/\bore\b|\bora\b/,"h")})}
+  return out;
+}
+function cardHTML(r){
+  const n=S.done[r.slug]||0,f=S.fav[r.slug];
+  const pic=`<div class="ph k${r.ch-1}">${ORN}<small>${esc(KIND[r.ch-1])}</small></div>`;
+  return `<a class="card" href="#r-${r.slug}">${pic}
+  <span class="badges">${f?'<span class="badge fav">♥</span>':""}${n?`<span class="badge">${n}×</span>`:""}</span>
+  <span class="meta"><span class="num">N. ${String(r.num).padStart(2,"0")}</span><strong>${esc(r.title)}</strong>${r.yield?`<span class="muted" style="font-size:.8rem">${esc(r.yield)}</span>`:""}</span></a>`;
+}
+function matches(r){
+  if(filter.ch&&r.ch!==filter.ch)return false;
+  if(!filter.q)return true;
+  const q=filter.q.toLowerCase();
+  return (r.title+" "+r.ing.map(g=>g.items.join(" ")).join(" ")).toLowerCase().includes(q);
+}
+function viewHome(){
+  const done=R.filter(r=>S.done[r.slug]).length;
+  let h=`<div class="hero"><span class="eyebrow">Natale, Capodanno, Epifania</span><h1>Le feste in <em>cucina</em></h1>
+  <p>Antipasti, primi, secondi, contorni e dolci delle feste, e sette menu già pronti. ${done?`Ne hai già preparate ${done} su ${R.length}.`:"Per cominciare, apri la scheda Menu e scegli la festa."}</p></div>
+  <div class="tools"><label class="search" for="q"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Cerca una ricetta o un ingrediente" value="${esc(filter.q)}"></label></div>
+  <div class="chips" role="group" aria-label="Capitoli"><button class="chip" data-ch="0" aria-pressed="${!filter.ch}">Tutte</button>${DATA.chapters.map(c=>`<button class="chip" data-ch="${c.n}" aria-pressed="${filter.ch===c.n}">${c.n}. ${esc(c.title)}</button>`).join("")}</div>
+  <div id="list">${listHTML()}</div>`;
+  return h;
+}
+function listHTML(){
+  let h="",any=false;
+  DATA.chapters.forEach(c=>{const rs=R.filter(r=>r.ch===c.n&&matches(r));if(!rs.length)return;any=true;
+    h+=`<section class="chapter"><div class="chapter-head"><span class="n">${c.n}</span><h2>${esc(c.title)}</h2></div>${filter.q?"":`<p>${md(c.lead)}</p>`}<div class="grid">${rs.map(cardHTML).join("")}</div></section>`});
+  return any?h:`<div class="empty">Nessuna ricetta trovata per “${esc(filter.q)}”.</div>`;
+}
+function viewFav(){
+  const rs=[...R,...REGR].filter(r=>S.fav[r.slug]);
+  return `<div class="hero"><span class="eyebrow">Preferite</span><h1>Le ricette del cuore</h1><p>Tocca “Preferita” in una ricetta per ritrovarla qui.</p></div>`+
+   (rs.length?`<div class="grid">${rs.map(cardHTML).join("")}</div>`:`<div class="empty">Ancora nessuna preferita. Apri una ricetta e tocca ♥ Preferita.</div>`);
+}
+function viewGuide(){
+  let h=`<div class="narrow"><div class="hero"><span class="eyebrow">Guida</span><h1>Organizzare le feste</h1></div>`;
+  DATA.intro.forEach((s,k)=>{
+    if(!s.h){h+=`<div class="guide-sec">${s.items.map(p=>`<p>${md(p)}</p>`).join("")}</div>`;return}
+    const tag=/Percorso/.test(s.h)?"ol":"ul";
+    h+=`<div class="guide-sec"><h2>${esc(s.h)}</h2><${tag}>${s.items.map(p=>`<li>${md(p)}</li>`).join("")}</${tag}></div>`});
+  DATA.guide.forEach(g=>{const [head,...rows]=g.rows;
+    h+=`<div class="guide-sec"><h2>${esc(g.h)}</h2><div class="tbl"><table><thead><tr>${head.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${/Temperature/.test(g.h)&&i===1?' class="t"':""}>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`});
+  return h+`</div>`;
+}
+function regCard(it){
+  const r=it.ref;if(!r)return "";
+  const pic=`<div class="ph k${it.k}">${ORN}<small>${esc(KIND[it.k])}</small></div>`;
+  return `<a class="card" href="#r-${r.slug}">${pic}<span class="badges">${S.fav[r.slug]?'<span class="badge fav">♥</span>':""}${S.done[r.slug]?`<span class="badge">${S.done[r.slug]}×</span>`:""}</span>
+  <span class="meta"><span class="kind">${esc(KIND[it.k])}</span><strong>${esc(r.title)}</strong><span class="muted" style="font-size:.8rem">${esc(r.yield||"")}</span></span></a>`;
+}
+function viewRegions(){
+  const g=REG.find(x=>x.name===S.region)||REG[0];
+  return `<div class="hero"><span class="eyebrow">Menu delle feste</span><h1>Un menu per ogni <em>festa</em></h1><p>Scegli la festa dal menu: per ognuna trovi un menu completo, dall'antipasto al dolce. Tocca un piatto per la ricetta.</p></div>
+  <div class="tools regtools"><label class="select" for="reg"><span class="lbl">Festa</span><select id="reg" aria-label="Scegli la festa">${REG.map(x=>`<option value="${esc(x.name)}"${x===g?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+  <div class="regnav"><button data-regstep="-1" aria-label="Festa precedente">‹</button><button data-regstep="1" aria-label="Festa successiva">›</button></div></div>
+  <section class="chapter"><div class="chapter-head"><h2>${esc(g.name)}</h2></div><p class="reg-intro">${esc(g.intro)}</p><div class="grid">${g.items.map(regCard).join("")}</div></section>`;
+}
+function viewRecipe(slug){
+  const r=findR(slug);if(!r)return viewHome();
+  const f=S.scale[slug]||1,sd=S.steps[slug]||[],ig=S.ing[slug]||[],n=S.done[slug]||0,ch=r.reg?{title:r.reg}:DATA.chapters.find(c=>c.n===r.ch);
+  let h=`<div class="narrow">${r.reg?`<a class="back" href="#menu">← ${esc(r.reg)}</a>
+  <div class="ph r-ph k${r.kind}"><small>${esc(KIND[r.kind])}</small><b>${esc(r.reg)}</b></div>`:`<a class="back" href="#ricette">← Tutte le ricette</a>
+  <div class="ph r-ph k${r.ch-1}">${ORN}<small>${esc(KIND[r.ch-1])}</small><b>${esc(r.title)}</b></div>`}
+  <div class="r-head"><span class="eyebrow">${r.reg?esc(KIND[r.kind])+" · "+esc(r.reg):"N. "+String(r.num).padStart(2,"0")+" · "+esc(ch.title)}</span><h1>${esc(r.title)}</h1>
+  <div class="pills">${r.yield?`<span class="pill">${esc(r.yield)}</span>`:""}<span class="pill">${n?`Fatta ${n} ${n===1?"volta":"volte"}`:"Mai provata"}</span>
+  <button class="favbtn" id="fav" aria-pressed="${!!S.fav[slug]}">♥ ${S.fav[slug]?"Preferita":"Aggiungi alle preferite"}</button></div></div>
+  <div class="goal"><span class="lbl">Obiettivo tecnico</span><p>${md(r.goal)}</p></div>`;
+  if(r.ing.length){
+    h+=`<section class="block"><div class="sec-head"><h2>Mise en place</h2><div class="scale" role="group" aria-label="Dosi">${[[.5,"½ dose"],[1,"dose"],[2,"× 2"]].map(([v,l])=>`<button data-scale="${v}" aria-pressed="${f===v}">${l}</button>`).join("")}</div></div>`;
+    let k=0;
+    r.ing.forEach(g=>{h+=`<div class="ing-group">${g.label?`<h3>${esc(g.label)}</h3>`:""}<ul class="ing">${g.items.map(it=>{const id=k++;return `<li><label class="ck" for="i-${slug}-${id}"><input type="checkbox" id="i-${slug}-${id}" data-ing="${id}" ${ig.includes(id)?"checked":""}><span>${scaleText(it,f)}</span></label></li>`}).join("")}</ul></div>`});
+    h+=`</section>`;
+  }
+  h+=`<section class="block"><div class="sec-head"><h2>Procedimento</h2></div>`;
+  let sk=0;
+  r.body.forEach(b=>{
+    if(b.t==="ol"){h+=`<ol class="steps">${b.items.map(t=>{const id=sk++,tm=timersIn(t),d=sd.includes(id);
+      return `<li class="${d?"done":""}"><div class="step-text">${md(t)}</div><div class="step-actions"><button class="btn" data-step="${id}">${d?"Annulla":"Fatto"}</button>${tm.map((x,j)=>`<button class="btn timer" data-timer="${x.secs}" data-tl="${esc(r.title)} · passo ${id+1}">▶ ${x.label}</button>`).join("")}</div></li>`}).join("")}</ol>`}
+    else if(b.t==="table"){const [hd,...rows]=b.rows;h+=`<div class="tbl"><table><thead><tr>${hd.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map(c=>`<td>${scaleText(c,f)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+    else{const tm=timersIn(b.text);h+=`<div class="note">${b.label?`<strong>${esc(b.label)}.</strong> `:""}${md(b.text)}${tm.length?`<div class="step-actions" style="margin-top:8px">${tm.map(x=>`<button class="btn timer" data-timer="${x.secs}" data-tl="${esc(r.title)} · ${esc(b.label||"")}">▶ ${x.label}</button>`).join("")}</div>`:""}</div>`}
+  });
+  h+=`</section><section class="block"><div class="check"><span class="lbl">Come capire se è riuscita</span><p>${md(r.check)}</p></div></section>
+  <section class="block"><div class="sec-head"><h2>Le tue note</h2></div><textarea id="note-${slug}" placeholder="Per quante persone, tempi reali, cosa è piaciuto">${esc(S.notes[slug]||"")}</textarea></section>
+  <div class="row"><button class="btn primary" id="made">Segna come fatta</button><button class="btn" id="reset">Azzera spunte</button></div>`;
+  let prev=R[r.i-1],next=R[r.i+1];
+  if(r.reg){const sib=REG.find(x=>x.name===r.reg).items.map(it=>it.ref).filter(Boolean),k=sib.indexOf(r);prev=sib[k-1];next=sib[k+1]}
+  h+=`<div class="pager">${prev?`<a href="#r-${prev.slug}"><span>← Precedente</span><strong>${esc(prev.title)}</strong></a>`:"<span></span>"}${next?`<a class="next" href="#r-${next.slug}"><span>Successiva →</span><strong>${esc(next.title)}</strong></a>`:""}</div></div>`;
+  return h;
+}
+const cur=()=>(location.hash.match(/^#r-(.+)/)||[])[1];
+function route(keep){
+  const hs=location.hash.slice(1)||"ricette";let tab="ricette",html;
+  if(hs.startsWith("r-")){html=viewRecipe(hs.slice(2));const rr=findR(hs.slice(2));if(rr&&rr.reg)tab="menu"}
+  else if(hs==="preferite"){tab="preferite";html=viewFav()}
+  else if(hs==="menu"){tab="menu";html=viewRegions()}
+  else if(hs==="guida"){tab="guida";html=viewGuide()}
+  else html=viewHome();
+  document.querySelectorAll("nav.tabs a").forEach(a=>a.dataset.tab===tab?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  const y=scrollY;$("#app").innerHTML=html;scrollTo(0,keep?y:0);
+}
+$("#count").textContent="33 ricette · 7 menu";
+const app=$("#app");
+app.addEventListener("click",e=>{
+  const id=cur(),t=e.target;
+  const ch=t.closest("[data-ch]");if(ch){filter.ch=+ch.dataset.ch;document.querySelectorAll("[data-ch]").forEach(b=>b.setAttribute("aria-pressed",b===ch));$("#list").innerHTML=listHTML();return}
+  const rs=t.closest("[data-regstep]");if(rs){const i=REG.findIndex(x=>x.name===(S.region||REG[0].name));S.region=REG[(i+ +rs.dataset.regstep+REG.length)%REG.length].name;save();route(true);return}
+  if(!id)return;
+  const st=t.closest("[data-step]"),tm=t.closest("[data-timer]"),sc=t.closest("[data-scale]");
+  if(st){const i=+st.dataset.step,a=S.steps[id]||[];S.steps[id]=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();route(true)}
+  if(tm)startTimer(tm.dataset.tl,+tm.dataset.timer);
+  if(sc){S.scale[id]=+sc.dataset.scale;save();route(true)}
+  if(t.id==="fav"){S.fav[id]=!S.fav[id];if(!S.fav[id])delete S.fav[id];save();route(true);toast(S.fav[id]?"Aggiunta alle preferite":"Tolta dalle preferite")}
+  if(t.id==="made"){S.done[id]=(S.done[id]||0)+1;S.steps[id]=[];S.ing[id]=[];save();route(true);toast("Segnata: "+S.done[id]+"ª volta")}
+  if(t.id==="reset"){S.steps[id]=[];S.ing[id]=[];save();route(true)}
+});
+app.addEventListener("change",e=>{if(e.target.id==="reg"){S.region=e.target.value;save();route(true);return}const id=cur();if(id&&e.target.dataset.ing!==undefined){const i=+e.target.dataset.ing,a=S.ing[id]||[];S.ing[id]=e.target.checked?[...a,i]:a.filter(x=>x!==i);save()}});
+app.addEventListener("input",e=>{
+  if(e.target.id==="q"){filter.q=e.target.value.trim();$("#list").innerHTML=listHTML();return}
+  const id=cur();if(id&&e.target.tagName==="TEXTAREA"){S.notes[id]=e.target.value;save()}
+});
+addEventListener("hashchange",()=>route(false));
+function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>e.hidden=true,2000)}
+// timer
+let timers=[],ac=null,wl=null,tid=0;
+const dur=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=988;g.gain.setValueAtTime(.22,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.5);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}catch(e){}}
+function startTimer(label,secs){
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  if(!wl&&navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>wl=l).catch(()=>{});
+  timers.push({id:++tid,label,end:Date.now()+secs*1000,ring:false});toast("Timer avviato");drawDock();
+}
+function drawDock(){
+  const d=$("#dock");d.hidden=!timers.length;
+  d.innerHTML=timers.map(t=>`<div class="tm ${t.ring?"ring":""}"><span class="l">${esc(t.label)}</span><span class="c">${t.ring?"Pronto":dur(Math.max(0,Math.round((t.end-Date.now())/1000)))}</span><button data-stop="${t.id}" aria-label="Chiudi timer">×</button></div>`).join("");
+  if(!timers.length&&wl){wl.release().catch(()=>{});wl=null}
+}
+$("#dock").addEventListener("click",e=>{const b=e.target.closest("[data-stop]");if(b){timers=timers.filter(t=>t.id!==+b.dataset.stop);drawDock()}});
+setInterval(()=>{if(!timers.length)return;timers.forEach(t=>{if(!t.ring&&Date.now()>=t.end)t.ring=true;if(t.ring)beep()});drawDock()},1000);
+route(false);
+</script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
+</body>
+</html>

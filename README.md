@@ -1,9 +1,10 @@
 # Ricettario di Rosa e Tony
 
-Due ricettari in un'unica app per il telefono:
+Ricettari e menu delle feste in un'unica app per il telefono:
 
 - **Il ricettario di Rosa** (`rosa/`): pasticceria e non solo, crêpes e crespelle, piatti tipici di 20 regioni.
 - **Il ricettario di Tony** (`tony/`): verso MasterChef, pasta risottata, secondi, pane, aperitivi e cocktail.
+- **Le feste in cucina** (`feste/`): sette menu delle feste e 33 ricette, con la guida per organizzarsi.
 
 L'app è online con GitHub Pages: https://apalazzo17.github.io/RICETTARIO-DI-ROSA-E-TONY/
 

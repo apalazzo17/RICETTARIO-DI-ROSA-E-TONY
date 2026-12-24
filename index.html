@@ -41,6 +41,11 @@ header p{margin:8px 0 0;color:var(--muted);max-width:60ch}
 .tony{background:var(--tony-bg);color:var(--tony)}
 .tony b{font-family:"DM Serif Display",Georgia,serif}
 .tony span{color:#ECE8E1}
+.feste{background:#1F5C42;color:#F1D9A0}
+.feste b{font-family:"Gloock",Georgia,serif;font-size:clamp(1.9rem,6vw,2.5rem)}
+.feste span{color:#EEF0EA}
+.feste .pic{display:grid;place-items:center;aspect-ratio:16/9;background:#FBF7F0}
+.feste .pic svg{width:70%;height:auto}
 footer{color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){.libro{transition:none}.libro:hover{transform:none}}
 </style>
@@ -49,7 +54,7 @@ footer{color:var(--muted);font-size:.85rem}
 <main>
   <header>
     <h1>Ricettario di Rosa e Tony</h1>
-    <p>Due ricettari nella stessa app. Scegli quale aprire: da ogni ricettario torni qui con il tasto “‹ Ricettari”.</p>
+    <p>I ricettari di Rosa e Tony e i menu delle feste, nella stessa app. Scegli cosa aprire: da ogni sezione torni qui con il tasto “‹ Ricettari”.</p>
   </header>
   <nav class="libri" aria-label="Ricettari">
     <a class="libro rosa" href="rosa/">
@@ -59,6 +64,10 @@ footer{color:var(--muted);font-size:.85rem}
     <a class="libro tony" href="tony/">
       <img src="tony/img/14.webp" alt="" width="960" height="540">
       <div><small>Il ricettario di</small><b>Tony</b><span>Verso MasterChef: 60 ricette tra pasta risottata, secondi, pane, aperitivi e cocktail, con Mystery Box e allenamento.</span><em>Apri il ricettario ›</em></div>
+    </a>
+    <a class="libro feste" href="feste/">
+      <span class="pic" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M80 44 C62 30 46 36 38 24 C54 20 66 28 80 44Z" fill="#3E8A5E"/><path d="M80 44 C98 30 114 36 122 24 C106 20 94 28 80 44Z" fill="#3E8A5E"/><path d="M80 46 C72 62 78 72 70 84 C64 70 70 58 80 46Z" fill="#2F7550"/><circle cx="80" cy="50" r="8" fill="#D23A2E"/><circle cx="69" cy="58" r="7" fill="#D23A2E"/><circle cx="91" cy="58" r="7" fill="#D23A2E"/></svg></span>
+      <div><small>Natale, Capodanno, Epifania</small><b>Le feste in cucina</b><span>Sette menu completi e 33 ricette tra antipasti, primi, secondi, contorni e dolci delle feste, con la guida per organizzarsi.</span><em>Apri i menu ›</em></div>
     </a>
   </nav>
   <footer>Preferite, note e ricette fatte restano salvate su questo telefono.</footer>
