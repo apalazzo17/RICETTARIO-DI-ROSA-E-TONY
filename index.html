@@ -46,6 +46,11 @@ header p{margin:8px 0 0;color:var(--muted);max-width:60ch}
 .feste span{color:#EEF0EA}
 .feste .pic{display:grid;place-items:center;aspect-ratio:16/9;background:#FBF7F0}
 .feste .pic svg{width:70%;height:auto}
+.bar{background:#8C1C3A;color:#EFD6A8}
+.bar b{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(1.9rem,6vw,2.5rem)}
+.bar span{color:#F6EDEF}
+.bar .pic{display:grid;place-items:center;aspect-ratio:16/9;background:#F6F2EC}
+.bar .pic svg{width:70%;height:auto}
 footer{color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion:reduce){.libro{transition:none}.libro:hover{transform:none}}
 </style>
@@ -54,7 +59,7 @@ footer{color:var(--muted);font-size:.85rem}
 <main>
   <header>
     <h1>Ricettario di Rosa e Tony</h1>
-    <p>I ricettari di Rosa e Tony e i menu delle feste, nella stessa app. Scegli cosa aprire: da ogni sezione torni qui con il tasto “‹ Ricettari”.</p>
+    <p>I ricettari di Rosa e Tony, i menu delle feste e il bar di casa, nella stessa app. Scegli cosa aprire: da ogni sezione torni qui con il tasto “‹ Ricettari”.</p>
   </header>
   <nav class="libri" aria-label="Ricettari">
     <a class="libro rosa" href="rosa/">
@@ -68,6 +73,10 @@ footer{color:var(--muted);font-size:.85rem}
     <a class="libro feste" href="feste/">
       <span class="pic" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M80 44 C62 30 46 36 38 24 C54 20 66 28 80 44Z" fill="#3E8A5E"/><path d="M80 44 C98 30 114 36 122 24 C106 20 94 28 80 44Z" fill="#3E8A5E"/><path d="M80 46 C72 62 78 72 70 84 C64 70 70 58 80 46Z" fill="#2F7550"/><circle cx="80" cy="50" r="8" fill="#D23A2E"/><circle cx="69" cy="58" r="7" fill="#D23A2E"/><circle cx="91" cy="58" r="7" fill="#D23A2E"/></svg></span>
       <div><small>Natale, Capodanno, Epifania</small><b>Le feste in cucina</b><span>Sette menu completi e 33 ricette tra antipasti, primi, secondi, contorni e dolci delle feste, con la guida per organizzarsi.</span><em>Apri i menu ›</em></div>
+    </a>
+    <a class="libro bar" href="bar/">
+      <span class="pic" aria-hidden="true"><svg viewBox="0 0 160 90"><path d="M50 18h60c0 16-13 27-30 27S50 34 50 18Z" fill="#E7859C" stroke="#8C1C3A" stroke-width="3"/><path d="M80 45v28M66 76h28" stroke="#8C1C3A" stroke-width="4" stroke-linecap="round"/><circle cx="104" cy="16" r="6" fill="#3F6B3A"/><path d="M118 20h14l-2 52a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3Z" fill="#EFD6A8" stroke="#8C1C3A" stroke-width="3"/><path d="M120 12h10v8h-10Z" fill="#8C1C3A"/></svg></span>
+      <div><small>Il bar di casa</small><b>Liquori e cocktail</b><span>Limoncello, nocino, amari, gin e vodka fatti in casa partendo dall'alcol puro, e 48 cocktail classici, long drink e analcolici.</span><em>Apri il bar ›</em></div>
     </a>
   </nav>
   <footer>Preferite, note e ricette fatte restano salvate su questo telefono.</footer>
