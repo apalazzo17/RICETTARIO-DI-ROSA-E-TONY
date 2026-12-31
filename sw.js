@@ -1,4 +1,4 @@
-const CACHE="ricettari-v3";
+const CACHE="ricettari-v4";
 const FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","rosa/img/00.webp","tony/img/14.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("ricettari-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
